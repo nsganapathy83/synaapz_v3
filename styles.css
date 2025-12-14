@@ -1,0 +1,573 @@
+/* --- Global Reset & Variables --- */
+:root {
+    --primary-color: #007bff; /* Enterprise Blue */
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    #--background-light: #f4f6f9; /* Off-white for body */
+    --background-dark: #2c3e50; /* Dark sidebar background */
+    --text-color: #333;
+    --text-light: #ecf0f1;
+    --sidebar-width: 200px;
+    --topbar-height: 60px;
+    --border-radius: 6px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-y: hidden; /* Prevent body scroll, content-area will scroll */
+}
+
+/* --- App Container (Main Flex Layout) --- */
+#app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* --- Sidebar (Fixed Navigation) --- */
+#sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--background-dark);
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    padding: 15px 0;
+    flex-shrink: 0; /* Prevent sidebar from shrinking */
+}
+
+#logo-section {
+    padding: 0 20px 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color); /* Highlight logo */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+#sidebar i.fa-brain {
+    font-size: 32px;
+}
+
+#nav-links {
+    flex-grow: 1; /* Pushes settings to the bottom */
+    padding-top: 10px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: var(--text-light);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-item i {
+    font-size: 18px;
+    width: 25px; /* Fixed width for icons */
+}
+
+.nav-label {
+    margin-left: 10px;
+    font-size: 14px;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-item.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-right: 4px solid white;
+}
+
+.nav-settings {
+    margin-top: auto; /* Ensure settings is at the bottom */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+/* --- Content Area (Header + Main) --- */
+#content-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    /* Height is 100% of available space */
+}
+
+/* --- Top Bar (Header) --- */
+#top-bar {
+    height: var(--topbar-height);
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    flex-shrink: 0; /* Prevent top bar from shrinking */
+}
+
+#app-title {
+    display: flex;
+    align-items: center;
+    color: var(--primary-color);
+}
+
+#app-title h1 {
+    font-size: 20px;
+    margin-left: 10px;
+    font-weight: 500;
+}
+
+#top-bar i.fa-brain {
+    font-size: 24px;
+}
+
+/* --- Main Content --- */
+#main-content {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto; /* Allows content to scroll independently */
+}
+
+#main-content h2 {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+}
+
+/* --- Placeholder Styles --- */
+
+.page-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+    margin-top: 50px;
+    background-color: white;
+    border: 1px dashed #ced4da;
+    border-radius: var(--border-radius);
+    min-height: 400px;
+}
+
+.page-placeholder p {
+    font-size: 1.1em;
+    color: var(--secondary-color);
+    margin-bottom: 30px;
+    max-width: 600px;
+}
+
+.page-placeholder i {
+    color: #e9ecef; /* Light gray icon */
+    margin-top: 20px;
+    font-size: 80px !important;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* --- Admin Tab Styling --- */
+
+.admin-tabs {
+    display: flex;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 20px;
+}
+
+.admin-tab-button {
+    padding: 10px 15px;
+    cursor: pointer;
+    background-color: #f8f9fa;
+    border: none;
+    border-top-left-radius: var(--border-radius);
+    border-top-right-radius: var(--border-radius);
+
+/* ========================================================================
+   DARK MODE - FINAL VERSION
+   ======================================================================== */
+
+:root {
+    --dm-bg-primary: #1a1a1a;
+    --dm-bg-secondary: #2a2a2a;
+    --dm-bg-tertiary: #333333;
+    --dm-bg-hover: #3a3a3a;
+    --dm-bg-selected: #404040;
+    --dm-border: #444444;
+    --dm-text-primary: #e0e0e0;
+    --dm-text-secondary: #b0b0b0;
+    --dm-text-muted: #808080;
+    --dm-accent-blue: #4a9eff;
+}
+
+/* Base dark mode */
+body.dark-mode {
+    background-color: var(--dm-bg-primary);
+    color: var(--dm-text-primary);
+}
+
+/* Top bar - DARK */
+body.dark-mode #top-bar {
+    background-color: var(--dm-bg-secondary) !important;
+}
+
+body.dark-mode #app-title h1 {
+    color: var(--dm-text-primary) !important;
+}
+
+/* Sidebar */
+body.dark-mode #sidebar {
+    background-color: var(--dm-bg-secondary);
+    border-right: 1px solid var(--dm-border);
+}
+
+/* Main content */
+body.dark-mode #main-content {
+    background-color: var(--dm-bg-primary);
+}
+
+/* Cards and panels */
+body.dark-mode .card,
+body.dark-mode .panel {
+    background-color: var(--dm-bg-secondary);
+    border-color: var(--dm-border);
+}
+
+/* Tables */
+body.dark-mode table {
+    background-color: var(--dm-bg-secondary);
+    color: var(--dm-text-primary);
+}
+
+body.dark-mode th {
+    background-color: var(--dm-bg-tertiary);
+    color: var(--dm-text-primary);
+}
+
+body.dark-mode td {
+    border-color: var(--dm-border);
+}
+
+body.dark-mode tr:hover {
+    background-color: var(--dm-bg-hover);
+}
+
+/* Inputs */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background-color: var(--dm-bg-tertiary);
+    color: var(--dm-text-primary);
+    border-color: var(--dm-border);
+}
+
+body.dark-mode input:focus,
+body.dark-mode textarea:focus,
+body.dark-mode select:focus {
+    border-color: var(--dm-accent-blue);
+}
+
+/* Buttons - keep colored but reduce brightness */
+body.dark-mode button[style*="background: #007bff"],
+body.dark-mode button[style*="background-color: #007bff"] {
+    filter: brightness(0.85);
+}
+
+body.dark-mode button[style*="background: #28a745"],
+body.dark-mode button[style*="background-color: #28a745"] {
+    filter: brightness(0.85);
+}
+
+body.dark-mode button[style*="background: #dc3545"],
+body.dark-mode button[style*="background-color: #dc3545"] {
+    filter: brightness(0.85);
+}
+
+/* Modals */
+body.dark-mode .modal-content {
+    background-color: var(--dm-bg-secondary);
+    color: var(--dm-text-primary);
+}
+
+/* Status badges - keep colors */
+body.dark-mode [style*="background-color: #"][style*="color: white"] {
+    filter: brightness(0.85);
+}
+
+/* ========================================================================
+   DARK MODE - COMPLETE v7.10.1 + TOP BAR FIX
+   ======================================================================== */
+
+:root {
+    --dm-bg-primary: #1a1a1a;
+    --dm-bg-secondary: #2a2a2a;
+    --dm-bg-tertiary: #333333;
+    --dm-bg-hover: #3a3a3a;
+    --dm-bg-selected: #404040;
+    --dm-border: #444444;
+    --dm-text-primary: #e0e0e0;
+    --dm-text-secondary: #b0b0b0;
+    --dm-text-muted: #808080;
+    --dm-accent-blue: #4a9eff;
+}
+
+/* Base dark mode styles */
+body.dark-mode {
+    background-color: var(--dm-bg-primary);
+    color: var(--dm-text-primary);
+}
+
+/* TOP BAR - DARK (FIX) */
+body.dark-mode #top-bar {
+    background-color: var(--dm-bg-secondary) !important;
+}
+
+body.dark-mode #app-title,
+body.dark-mode #app-title h1 {
+    color: var(--dm-text-primary) !important;
+}
+
+/* Sidebar and navigation */
+body.dark-mode #sidebar {
+    background-color: var(--dm-bg-secondary);
+    border-right-color: var(--dm-border);
+}
+
+body.dark-mode #main-content {
+    background-color: var(--dm-bg-primary);
+}
+
+/* Tables */
+body.dark-mode table {
+    background-color: var(--dm-bg-secondary);
+    border-color: var(--dm-border);
+}
+
+body.dark-mode th {
+    background-color: var(--dm-bg-tertiary);
+    color: var(--dm-text-primary);
+    border-color: var(--dm-border);
+}
+
+body.dark-mode td {
+    color: var(--dm-text-primary);
+    border-color: var(--dm-border);
+}
+
+body.dark-mode tr:hover {
+    background-color: var(--dm-bg-hover);
+}
+
+/* Inputs, selects, textareas */
+body.dark-mode input[type="text"],
+body.dark-mode input[type="number"],
+body.dark-mode input[type="date"],
+body.dark-mode input[type="email"],
+body.dark-mode input[type="password"],
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: var(--dm-bg-tertiary);
+    color: var(--dm-text-primary);
+    border-color: var(--dm-border);
+}
+
+body.dark-mode input:focus,
+body.dark-mode select:focus,
+body.dark-mode textarea:focus {
+    border-color: var(--dm-accent-blue);
+    background-color: var(--dm-bg-hover);
+}
+
+/* Buttons - reduce brightness */
+body.dark-mode button[style*="background: #007bff"],
+body.dark-mode button[style*="background-color: #007bff"] {
+    filter: brightness(0.85) !important;
+}
+
+body.dark-mode button[style*="background: #28a745"],
+body.dark-mode button[style*="background-color: #28a745"] {
+    filter: brightness(0.85) !important;
+}
+
+body.dark-mode button[style*="background: #dc3545"],
+body.dark-mode button[style*="background-color: #dc3545"] {
+    filter: brightness(0.85) !important;
+}
+
+body.dark-mode button[style*="background: #ffc107"],
+body.dark-mode button[style*="background-color: #ffc107"] {
+    filter: brightness(0.85) !important;
+}
+
+/* Modals */
+body.dark-mode .modal-content {
+    background-color: var(--dm-bg-secondary);
+    color: var(--dm-text-primary);
+    border-color: var(--dm-border);
+}
+
+/* Cards and panels */
+body.dark-mode .card,
+body.dark-mode .panel {
+    background-color: var(--dm-bg-secondary);
+    border-color: var(--dm-border);
+}
+
+/* Status badges - reduce brightness */
+body.dark-mode [style*="background-color: #"][style*="color: white"] {
+    filter: brightness(0.85);
+}
+
+
+/* Task Form Button Styles */
+.save-button {
+    background-color: #007bff !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 10px 20px !important;
+    cursor: pointer !important;
+    font-weight: 500 !important;
+}
+
+.save-button:hover {
+    background-color: #0056b3 !important;
+}
+
+/* Standard Button Classes - Feature-26 */
+.btn-primary {
+    background-color: #007bff !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 8px 15px !important;
+    cursor: pointer !important;
+    font-weight: 500 !important;
+    font-size: 0.9em !important;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3 !important;
+}
+
+.btn-success {
+    background-color: #28a745 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 8px 15px !important;
+    cursor: pointer !important;
+    font-weight: 500 !important;
+    font-size: 0.9em !important;
+}
+
+.btn-success:hover {
+    background-color: #218838 !important;
+}
+
+.btn-danger {
+    background-color: #dc3545 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 8px 15px !important;
+    cursor: pointer !important;
+    font-weight: 500 !important;
+    font-size: 0.9em !important;
+}
+
+.btn-danger:hover {
+    background-color: #c82333 !important;
+}
+
+.btn-secondary {
+    background-color: #6c757d !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 8px 15px !important;
+    cursor: pointer !important;
+    font-weight: 500 !important;
+    font-size: 0.9em !important;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268 !important;
+}
+
+/* Tab Button Style */
+.btn-tab {
+    background-color: white !important;
+    color: #495057 !important;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 4px !important;
+    padding: 8px 16px !important;
+    cursor: pointer !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+}
+
+.btn-tab:hover {
+    background-color: #f8f9fa !important;
+}
+
+.btn-tab.active {
+    background-color: #007bff !important;
+    color: white !important;
+    border-color: #007bff !important;
+}
+
+/* Table editing controls - only visible in edit mode */
+.table-controls.editing-mode {
+    display: flex !important;
+}
+
+.table-controls:not(.editing-mode) {
+    display: none !important;
+}
+
+/* Prevent table columns from auto-stretching */
+.data-table {
+    width: 100%;
+    table-layout: auto;
+}
+
+.data-table th {
+    min-width: 100px;
+    max-width: 500px;
+    position: relative;
+}
+
+.data-table td {
+    max-width: 500px;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    padding: 10px;
+    vertical-align: top;
+    font-size: 0.85em;
+}
+
+/* Ensure text inside TD doesn't break out */
+.data-table td > * {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    display: block;
+}
